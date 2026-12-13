@@ -711,3 +711,5 @@ h1, h2, h3 { text-wrap: balance; }
 .mv-from { margin: 10px 0 0; font-size: 13px; color: var(--ink-soft); }
 p.credits { display: block; }
 .fact .label { word-break: keep-all; display: block; line-height: 1.6; }
+.program.wide .program-visual { background: #fff; }
+.program.wide .program-visual img { object-fit: contain; }
