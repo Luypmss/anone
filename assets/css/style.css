@@ -591,3 +591,71 @@ ul { list-style: none; margin: 0; padding: 0; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+.thumb { display: grid; place-items: center; background: var(--pale); }
+.thumb img { position: absolute; inset: 0; }
+.thumb-ph { font-family: var(--font-en); font-size: 13px; letter-spacing: .2em; color: var(--ink-soft); }
+
+/* ==========================================================
+   responsive refinements (1440 / 1280 / 800 / 375)
+   ========================================================== */
+
+h1, h2, h3, .lead, .about-body p { word-break: auto-phrase; text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
+
+.release-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.release-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.release-date { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.release-date .tag { margin-right: 0; }
+
+@media (min-width: 1400px) {
+  :root { --max: 1180px; }
+  .hero-logo { width: min(100%, 700px); }
+}
+
+@media (max-width: 1080px) {
+  .about-grid { grid-template-columns: 1fr; gap: 32px; }
+  .about-grid > .section-head { margin-bottom: 0; }
+  .hero-logo { width: min(100%, 480px); }
+  .release-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feature { gap: 36px; padding: 32px; }
+}
+
+@media (max-width: 900px) {
+  .release-grid,
+  .release-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 20px; }
+  .episodes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+  .footer-top { flex-direction: column; gap: 40px; }
+}
+
+@media (max-width: 760px) {
+  .feature .jacket { max-width: 320px; width: 100%; margin-inline: auto; }
+  .program-body h3, .program-body h2 { font-size: 20px; }
+  .contact-card .deco { width: 140px; height: 140px; }
+  .contact-card .deco.d1 { top: -70px; left: -70px; }
+  .contact-card .deco.d2 { bottom: -80px; right: -60px; }
+  .page-head { padding: 48px 0 40px; }
+  .case h3 { font-size: 16px; }
+}
+
+@media (max-width: 480px) {
+  body { font-size: 14px; }
+  .container { width: calc(100% - 40px); }
+  .facts { grid-template-columns: 1fr; gap: 8px; }
+  .fact { display: flex; align-items: baseline; gap: 16px; padding: 16px 20px; }
+  .fact .num { font-size: 26px; margin: 0; min-width: 3.2em; }
+  .fact .label { font-size: 13px; }
+  .episodes { grid-template-columns: 1fr; }
+  .release-desc { font-size: 12px; }
+  .tracklist a { grid-template-columns: 32px 1fr auto; gap: 10px; }
+  .tracklist .name { font-size: 16px; }
+  .credits dt { min-width: 7.5em; }
+  .credits dd { margin-left: 7.5em; }
+}
+
+.credits { display: grid; grid-template-columns: max-content 1fr; gap: 2px 20px; }
+.credits dt, .credits dd { float: none; min-width: 0; margin: 0; }
+@media (max-width: 480px) {
+  .release-date { font-size: 11px; letter-spacing: .08em; }
+  .release-date .tag { font-size: 9px; padding: 2px 8px; }
+}
