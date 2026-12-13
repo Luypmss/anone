@@ -708,3 +708,6 @@ h1, h2, h3 { text-wrap: balance; }
   .mv-cap { margin-top: 20px; }
 }
 .mv-ph { position: absolute; left: 6%; bottom: 8%; font-size: clamp(32px, 6vw, 72px); line-height: 1; }
+.mv-from { margin: 10px 0 0; font-size: 13px; color: var(--ink-soft); }
+p.credits { display: block; }
+.fact .label { word-break: keep-all; display: block; line-height: 1.6; }
