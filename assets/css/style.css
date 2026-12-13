@@ -713,18 +713,3 @@ p.credits { display: block; }
 .fact .label { word-break: keep-all; display: block; line-height: 1.6; }
 .program.wide .program-visual { background: #fff; }
 .program.wide .program-visual img { object-fit: contain; }
-
-/* hero logo: ~90% of viewport width */
-.hero-top { grid-template-columns: 1fr; gap: 28px; }
-.hero-logo,
-.hero-logo { width: 90vw; max-width: none; margin: 0 0 0 calc(50% - 45vw); }
-.hero-logo img { width: 100%; height: auto; }
-.hero-side { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px 32px; text-align: left; padding: 0; }
-.hero-side .hero-yomi { margin: 0; }
-.hero-side > div:first-child { display: flex; flex-direction: column; }
-@media (max-width: 1080px), (min-width: 1400px) {
-  .hero-logo { width: 90vw; }
-}
-@media (max-width: 760px) {
-  .hero-top { gap: 20px; }
-}
