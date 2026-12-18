@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>anone — B案</title>
+<meta name="claude:search" content="エレクトロポップユニット anone（あのね）公式サイトのトップページB案。大きなロゴのイントロ、傾いた写真やジャケット、横スクロールのPICK UP、記事リスト風の一覧を持つ、ポップでミニマルなアーティストサイト。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f5f5; --aqua:#dff1f1; --blue:#bbd5da; --red:#ff0000; --ink:#1f2426; --soft:#5c686b; --white:#fff;
+  --en:"Outfit","Zen Maru Gothic",sans-serif; --jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;
+  --ease:cubic-bezier(.2,.9,.25,1.15);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.8 var(--jp);letter-spacing:.03em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+p{margin:0 0 1em}
+ul{list-style:none;margin:0;padding:0}
+.wrap{width:min(100% - 40px,1240px);margin-inline:auto}
+.en{font-family:var(--en)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ INTRO ============ -->
+<style>
+.intro{position:fixed;inset:0;z-index:100;background:var(--red);display:grid;place-items:center;pointer-events:none;
+  animation:introOut .9s cubic-bezier(.7,0,.2,1) 1.6s forwards}
+.intro img{width:min(78vw,900px);animation:pop .8s var(--ease) .15s both}
+@keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes introOut{to{transform:translateY(-100%)}}
+@media (prefers-reduced-motion:reduce){.intro{display:none}}
+</style>
+<div class="intro" aria-hidden="true"><img src="../assets/img/logo-wordmark-white.svg" alt=""></div>
+
+<!-- ============ HEADER ============ -->
+<style>
+.hd{position:sticky;top:0;z-index:50;background:var(--bg)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.hd .logo img{height:28px;width:auto}
+.hd nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.hd nav a{font:700 13px/1 var(--en);letter-spacing:.08em;padding:10px 16px;border-radius:99px;background:var(--white);border:2px solid var(--ink);transition:transform .25s var(--ease),background .2s}
+.hd nav a:hover{transform:translateY(-3px) rotate(-3deg);background:var(--blue)}
+.hd nav a.shop{background:var(--red);border-color:var(--red);color:#fff}
+@media (max-width:760px){.hd nav a:not(.shop){display:none}}
+</style>
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="anone"><img src="../assets/img/logo-horizontal-ink.svg" alt="anone" width="146" height="28"></a>
+    <nav aria-label="メイン">
+      <a href="#pickup">PICK UP</a><a href="#songs">SONGS</a><a href="#contents">CONTENTS</a><a href="#works">WORKS</a>
+      <a class="shop" href="https://anone.buyshop.jp/" target="_blank" rel="noopener">SHOP</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<style>
+.hero{padding:40px 0 100px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}
+.hero h1{font:800 clamp(56px,8.6vw,128px)/.88 var(--en);letter-spacing:-.03em;margin:0}
+.hero h1 span{display:block}
+.hero h1 .r{color:var(--red)}
+.hero .yomi{margin:28px 0 0;font-weight:700;font-size:17px}
+.hero .yomi b{background:var(--blue);padding:2px 10px;border-radius:99px}
+.photo{position:relative}
+.photo .frame{border-radius:28px;overflow:hidden;transform:rotate(3deg);box-shadow:14px 14px 0 var(--blue);transition:transform .6s var(--ease)}
+.photo:hover .frame{transform:rotate(0)}
+.photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 65%}
+.badge{position:absolute;left:-28px;bottom:-34px;width:150px;aspect-ratio:1;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;
+  font:800 15px/1.25 var(--en);letter-spacing:.04em;transform:rotate(-12deg);animation:wob 4s ease-in-out infinite}
+.badge small{display:block;font:700 12px/1.4 var(--jp)}
+@keyframes wob{50%{transform:rotate(-4deg) scale(1.05)}}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.badge{left:auto;right:6px;bottom:-40px;width:120px;font-size:13px}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="en"><span>Japanese</span><span class="r">Electro</span><span>Pop Unit</span></h1>
+      <p class="yomi"><b>anone</b> と書いて「あのね」と読みます。</p>
+    </div>
+    <div class="photo">
+      <div class="frame"><img src="../assets/img/artist-1200.jpg" alt="anone アーティスト写真" width="1200" height="800"></div>
+      <a class="badge" href="#pickup">NEW!<small>ラテン・<br>テンプラ</small></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<style>
+.mq{background:var(--red);color:#fff;overflow:hidden;transform:rotate(-2deg);margin:0 -20px;padding:14px 0}
+.mq div{display:flex;width:max-content;animation:mq 22s linear infinite;font:800 clamp(28px,4vw,48px)/1 var(--en);letter-spacing:.02em}
+.mq span{padding-right:.8em}
+.mq span::after{content:"●";font-size:.4em;vertical-align:middle;margin-left:.8em}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mq" aria-hidden="true"><div>
+  <span>anone</span><span>あのね</span><span>momo</span><span>ラテン・テンプラ</span><span>てぶくろちゃん</span>
+  <span>anone</span><span>あのね</span><span>momo</span><span>ラテン・テンプラ</span><span>てぶくろちゃん</span>
+</div></div>
+
+<!-- ============ PICK UP ============ -->
+<style>
+.sec{padding:110px 0}
+.head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:40px;flex-wrap:wrap}
+.head h2{font:800 clamp(44px,7vw,96px)/.9 var(--en);letter-spacing:-.02em;margin:0}
+.head h2 em{font-style:normal;color:var(--red)}
+.head p{margin:0;font-weight:700;color:var(--soft)}
+.ctrl{display:flex;gap:10px}
+.ctrl button{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:var(--white);font:700 20px/1 var(--en);cursor:pointer;transition:transform .25s var(--ease),background .2s}
+.ctrl button:hover{background:var(--blue);transform:scale(1.08)}
+.track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 20px 30px;margin:0 -20px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(86%,760px);scroll-snap-align:start;border-radius:32px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;border:2px solid var(--ink);min-height:380px}
+.card .pic{border-radius:20px;overflow:hidden;transform:rotate(-4deg);transition:transform .5s var(--ease);background:#fff;border:2px solid var(--ink)}
+.card:hover .pic{transform:rotate(2deg) scale(1.03)}
+.card .pic img{width:100%;aspect-ratio:1;object-fit:cover}
+.card .pic.wide img{aspect-ratio:16/10;object-fit:contain;background:#fff}
+.card .pic.mv{background:var(--ink);aspect-ratio:16/10;display:grid;place-items:center;color:var(--blue);font:800 56px/1 var(--en)}
+.cat{display:inline-block;font:700 12px/1 var(--en);letter-spacing:.12em;padding:8px 14px;border-radius:99px;background:var(--ink);color:#fff}
+.card h3{font:900 clamp(24px,3vw,36px)/1.25 var(--jp);margin:16px 0 10px}
+.card p{color:var(--ink);opacity:.8}
+.go{display:inline-flex;align-items:center;gap:10px;font:700 14px/1 var(--en);letter-spacing:.06em;padding:14px 22px;border-radius:99px;background:var(--ink);color:#fff;transition:transform .25s var(--ease),background .2s}
+.go:hover{transform:translateY(-3px);background:var(--red)}
+@media (max-width:760px){.card{grid-template-columns:1fr;padding:22px;min-height:0}.sec{padding:80px 0}}
+</style>
+<section class="sec" id="pickup">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="en">Pick <em>up!</em></h2>
+      <div class="ctrl"><button type="button" id="prev" aria-label="前へ">←</button><button type="button" id="next" aria-label="次へ">→</button></div>
+    </div>
+    <div class="track" id="track">
+      <article class="card" style="background:var(--aqua)">
+        <a class="pic" href="https://linkco.re/qNrXSEq4?lang=ja" target="_blank" rel="noopener"><img src="../assets/img/jackets/latin-tempura.jpg" alt="ラテン・テンプラ ジャケット"></a>
+        <div>
+          <span class="cat">NEW SINGLE</span>
+          <h3>ラテン・テンプラ</h3>
+          <p>2025.07.25 リリースの最新シングル。各配信サービスで聴けます。</p>
+          <a class="go" href="https://linkco.re/qNrXSEq4?lang=ja" target="_blank" rel="noopener">LISTEN ↗</a>
+        </div>
+      </article>
+      <article class="card" style="background:var(--blue)">
+        <a class="pic mv" href="https://www.youtube.com/watch?v=G5RNB6gSoN4" target="_blank" rel="noopener">▶</a>
+        <div>
+          <span class="cat">MUSIC VIDEO</span>
+          <h3>momo</h3>
+          <p>ミニアルバム『food beat』の1曲目。MVをYouTubeで公開中。</p>
+          <a class="go" href="https://www.youtube.com/watch?v=G5RNB6gSoN4" target="_blank" rel="noopener">WATCH ↗</a>
+        </div>
+      </article>
+      <article class="card" style="background:var(--white)">
+        <a class="pic wide" href="https://www.youtube.com/playlist?list=PLpVV4au4ivHnfO1lIiRdTd_CeGHg6R_Dc" target="_blank" rel="noopener"><img src="../assets/img/tebukuro.png" alt="てぶくろちゃんたち"></a>
+        <div>
+          <span class="cat">FOR KIDS</span>
+          <h3>アノネの国の<br>てぶくろちゃん</h3>
+          <p>てぶくろちゃんといっしょに、季節の童謡やオリジナルソングを歌おう♪</p>
+          <a class="go" href="https://www.youtube.com/playlist?list=PLpVV4au4ivHnfO1lIiRdTd_CeGHg6R_Dc" target="_blank" rel="noopener">EPISODES ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SONGS ============ -->
+<style>
+.songs{background:var(--aqua)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 40px}
+.rel a{display:block}
+.rel .j{border-radius:18px;overflow:hidden;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);transition:transform .45s var(--ease),box-shadow .3s}
+.rel:nth-child(4n+1) .j{transform:rotate(-3deg)}
+.rel:nth-child(4n+2) .j{transform:rotate(2deg)}
+.rel:nth-child(4n+3) .j{transform:rotate(-1.5deg)}
+.rel:nth-child(4n+4) .j{transform:rotate(3deg)}
+.rel a:hover .j{transform:rotate(0) translateY(-6px);box-shadow:12px 14px 0 var(--red)}
+.rel img{width:100%;aspect-ratio:1;object-fit:cover}
+.rel .m{margin-top:18px;font:700 12px/1 var(--en);letter-spacing:.1em;color:var(--soft)}
+.rel h3{font:900 18px/1.4 var(--jp);margin:6px 0 0}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 18px}}
+</style>
+<section class="sec songs" id="songs">
+  <div class="wrap">
+    <div class="head"><h2 class="en">Songs</h2><p>作曲・編曲・演奏、ぜんぶ anone。</p></div>
+    <ul class="grid">
+      <li class="rel"><a href="https://linkco.re/Pcxx2X6N?lang=ja" target="_blank" rel="noopener"><div class="j"><img src="../assets/img/jackets/hyokkori-christmas.jpg" alt="ひょっこりクリスマス" loading="lazy"></div><p class="m">2022 · MINI ALBUM</p><h3>ひょっこりクリスマス</h3></a></li>
+      <li class="rel"><a href="https://linkco.re/1uQTZ9MD?lang=ja" target="_blank" rel="noopener"><div class="j"><img src="../assets/img/jackets/natsu-ni-maniawanai.jpg" alt="夏に間に合わない" loading="lazy"></div><p class="m">2021 · ALBUM</p><h3>夏に間に合わない</h3></a></li>
+      <li class="rel"><a href="https://linkco.re/fHaGa4US?lang=ja" target="_blank" rel="noopener"><div class="j"><img src="../assets/img/jackets/food-beat.jpg" alt="food beat" loading="lazy"></div><p class="m">2017 · MINI ALBUM</p><h3>food beat</h3></a></li>
+      <li class="rel"><a href="https://linkco.re/vN3Ua0G2?lang=ja" target="_blank" rel="noopener"><div class="j"><img src="../assets/img/jackets/prism-cider.jpg" alt="プリズムサイダー" loading="lazy"></div><p class="m">2016 · 1st ALBUM</p><h3>プリズムサイダー</h3></a></li>
+      <li class="rel"><a href="https://soundcloud.com/anone-5/onomatopee-paris-tokyo-single-club-vol3" target="_blank" rel="noopener"><div class="j"><img src="../assets/img/jackets/paris-tokyo-single-club-3.jpg" alt="Paris-Tokyo Single Club Vol.3" loading="lazy"></div><p class="m">2018 · SPLIT 7inch</p><h3>Paris-Tokyo Single Club Vol.3</h3></a></li>
+      <li class="rel"><a href="https://linkco.re/qNrXSEq4?lang=ja" target="_blank" rel="noopener"><div class="j"><img src="../assets/img/jackets/latin-tempura.jpg" alt="ラテン・テンプラ" loading="lazy"></div><p class="m">2025 · SINGLE</p><h3>ラテン・テンプラ</h3></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<style>
+.about .wrap{display:grid;grid-template-columns:auto 1fr;gap:60px;align-items:center}
+.about .big{font:900 clamp(64px,10vw,150px)/1 var(--jp);letter-spacing:-.02em;white-space:nowrap;color:var(--red);transform:rotate(-6deg)}
+.about p{font-size:clamp(17px,1.6vw,20px);font-weight:700;line-height:2}
+.about mark{background:var(--blue);padding:0 .3em;border-radius:6px}
+@media (max-width:760px){.about .wrap{grid-template-columns:1fr;gap:24px}}
+</style>
+<section class="sec about" id="about">
+  <div class="wrap">
+    <div class="big" aria-hidden="true">あのね、</div>
+    <div>
+      <p><mark>anone（あのね）</mark>は、日本で活動するエレクトロポップユニット。作曲・編曲・演奏をすべて自分たちで手がけ、全国流通でCDをリリースしています。</p>
+      <p>子ども向けのパペット番組「てぶくろちゃん」など、音楽のまわりにある“たのしい”も、いっしょにつくっています。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTENTS / WORKS : list ============ -->
+<style>
+.list{border-top:2px solid var(--ink)}
+.list a{display:grid;grid-template-columns:110px 130px 1fr 40px;gap:20px;align-items:center;padding:24px 8px;border-bottom:2px solid var(--ink);transition:background .2s,padding .3s var(--ease)}
+.list a:hover{background:var(--white);padding-left:20px}
+.list .d{font:700 14px/1 var(--en);letter-spacing:.08em;color:var(--soft)}
+.list .c{justify-self:start;font:700 11px/1 var(--en);letter-spacing:.12em;padding:7px 12px;border-radius:99px;background:var(--blue)}
+.list .c.red{background:var(--red);color:#fff}
+.list .t{font:900 18px/1.5 var(--jp)}
+.list .t small{display:block;font:500 13px/1.6 var(--jp);color:var(--soft)}
+.list .ar{font:700 20px/1 var(--en);text-align:right}
+@media (max-width:760px){.list a{grid-template-columns:1fr auto;gap:6px 12px}.list .d{grid-column:1}.list .c{grid-column:2;grid-row:1;justify-self:end}.list .t{grid-column:1/-1}.list .ar{display:none}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+@media (max-width:900px){.two{grid-template-columns:1fr;gap:80px}}
+</style>
+<section class="sec" id="contents" style="padding-top:20px">
+  <div class="wrap two">
+    <div>
+      <div class="head"><h2 class="en" style="font-size:clamp(40px,5vw,64px)">Contents</h2></div>
+      <ul class="list">
+        <li><a href="https://www.youtube.com/watch?v=G5RNB6gSoN4" target="_blank" rel="noopener"><span class="d">MV</span><span class="c red">YOUTUBE</span><span class="t">momo<small>ミュージックビデオ</small></span><span class="ar">↗</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=n1ol0zskWbI" target="_blank" rel="noopener"><span class="d">EP.12</span><span class="c">KIDS</span><span class="t">ひなたぼっこのきせつ<small>♪ 茶摘み</small></span><span class="ar">↗</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=JkC1KdtgaRM" target="_blank" rel="noopener"><span class="d">EP.11</span><span class="c">KIDS</span><span class="t">けいとをつかって<small>♪ いとまき</small></span><span class="ar">↗</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=ZArRT22kpaw" target="_blank" rel="noopener"><span class="d">EP.10</span><span class="c">KIDS</span><span class="t">いっしょにおどろう！<small>♪ すとん・すとん</small></span><span class="ar">↗</span></a></li>
+      </ul>
+    </div>
+    <div id="works">
+      <div class="head"><h2 class="en" style="font-size:clamp(40px,5vw,64px)">Works</h2></div>
+      <ul class="list">
+        <li><a href="https://linkco.re/7AqSprQV?lang=ja" target="_blank" rel="noopener"><span class="d">2022</span><span class="c">LYRICS</span><span class="t">こたつであいす / SQUID<small>作詞：anone</small></span><span class="ar">↗</span></a></li>
+        <li><a href="https://soundcloud.com/anone-5/web-cm-song-2018" target="_blank" rel="noopener"><span class="d">2018</span><span class="c">CM SONG</span><span class="t">ロジカルノート「ロジカル始業式」<small>ナカバヤシ株式会社／作曲・編曲：anone</small></span><span class="ar">↗</span></a></li>
+        <li><a href="https://soundcloud.com/anone-5/sets/works" target="_blank" rel="noopener"><span class="d">ALL</span><span class="c">SOUNDCLOUD</span><span class="t">作品集を聴く<small>楽曲制作・作詞・歌のお仕事</small></span><span class="ar">↗</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<style>
+.ct{padding:0 0 110px}
+.ct .box{background:var(--red);color:#fff;border-radius:40px;padding:clamp(40px,7vw,96px);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;border:2px solid var(--ink);box-shadow:12px 12px 0 var(--ink)}
+.ct h2{font:800 clamp(56px,10vw,140px)/.85 var(--en);letter-spacing:-.03em;margin:0 0 24px}
+.ct p{margin:0;font-weight:700;opacity:.9}
+.ct .mail{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--ink);font:700 15px/1 var(--en);padding:18px 26px;border-radius:99px;transition:transform .25s var(--ease)}
+.ct .mail:hover{transform:rotate(-4deg) scale(1.05)}
+.ct .addr{display:block;margin-top:12px;font:500 13px/1 var(--en);opacity:.85}
+@media (max-width:760px){.ct .box{grid-template-columns:1fr}}
+</style>
+<section class="ct" id="contact">
+  <div class="wrap">
+    <div class="box">
+      <div>
+        <h2 class="en">Contact</h2>
+        <p>楽曲制作・作詞・歌のご依頼、出演や取材のご相談はメールでどうぞ。</p>
+      </div>
+      <div>
+        <a class="mail" id="mail" href="#contact">メールを送る →</a>
+        <span class="addr" id="addr"></span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<style>
+.ft{background:var(--ink);color:var(--bg);padding:60px 0 36px}
+.ft .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:end}
+.ft img{width:180px}
+.ft ul{display:flex;gap:8px;flex-wrap:wrap}
+.ft ul a{font:700 13px/1 var(--en);letter-spacing:.06em;padding:10px 16px;border-radius:99px;border:2px solid var(--bg);transition:background .2s,color .2s}
+.ft ul a:hover{background:var(--bg);color:var(--ink)}
+.ft small{display:block;width:100%;margin-top:30px;font:500 12px/1 var(--en);letter-spacing:.1em;opacity:.6}
+</style>
+<footer class="ft">
+  <div class="wrap">
+    <img src="../assets/img/logo-stack-white.svg" alt="anone" width="180" height="166">
+    <ul>
+      <li><a href="https://www.instagram.com/aaannnooonnneee/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://twitter.com/aaannnooonnneee/" target="_blank" rel="noopener">X</a></li>
+      <li><a href="https://www.youtube.com/@aaannnooonnneee" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="https://soundcloud.com/anone-5" target="_blank" rel="noopener">SoundCloud</a></li>
+      <li><a href="https://anone.buyshop.jp/" target="_blank" rel="noopener">Shop</a></li>
+    </ul>
+    <small>© 2026 anone</small>
+  </div>
+</footer>
+
+<script>
+{
+  const track = document.getElementById("track");
+  const step = () => track.querySelector(".card").getBoundingClientRect().width + 24;
+  document.getElementById("prev").addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+  document.getElementById("next").addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+  track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") track.scrollBy({ left: step(), behavior: "smooth" });
+    if (e.key === "ArrowLeft") track.scrollBy({ left: -step(), behavior: "smooth" });
+  });
+  track.tabIndex = 0;
+  const addr = "aaannnooonnneee" + "@" + "gmail.com";
+  document.getElementById("mail").href = "mailto:" + addr;
+  document.getElementById("addr").textContent = addr;
+}
+</script>
+</body>
+</html>
