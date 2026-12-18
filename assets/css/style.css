@@ -4,21 +4,21 @@
    ========================================================== */
 
 :root {
-  /* from the new logo + artist photo (cream / concrete / grass / sky) */
-  --bg: #f8f7f2;
-  --bg-soft: #eef0ea;
-  --paper: #ffffff;
-  --ink: #2f3a3a;
-  --ink-soft: #6d7774;
-  --line: #dfe3dc;
+  /* palette: coolors ffd494 / f7f3e3 / b7eec8 / 6f1a07 / 272523 */
+  --bg: #f7f3e3;         /* cream */
+  --bg-soft: #efe8d0;    /* deeper cream for alternating bands */
+  --paper: #fffdf6;
+  --ink: #272523;        /* near black */
+  --ink-soft: #6b645a;
+  --line: #e2dac2;
 
-  --brand: #a0dcf0;      /* logo color */
-  --accent: #5fb6d6;     /* deeper sky for small accents */
-  --pale: #dcf0f6;       /* pale sky */
-  --sage: #b7c9b5;       /* pants green */
-  --grass: #c6d99a;      /* lawn */
-  --sky: #a0dcf0;
-  --cone: #f07a3a;       /* tiny traffic-cone accent */
+  --brand: #ffd494;      /* butter */
+  --accent: #6f1a07;     /* deep brick */
+  --pale: #ffe9c4;       /* light butter */
+  --sage: #b7eec8;       /* mint */
+  --grass: #b7eec8;
+  --sky: #ffd494;
+  --cone: #6f1a07;
 
   --radius: 20px;
   --radius-lg: 32px;
@@ -713,3 +713,14 @@ p.credits { display: block; }
 .fact .label { word-break: keep-all; display: block; line-height: 1.6; }
 .program.wide .program-visual { background: #fff; }
 .program.wide .program-visual img { object-fit: contain; }
+
+
+/* palette accents */
+.contact-card { background: var(--accent); }
+.contact-card .btn:hover { background: var(--brand); border-color: var(--brand); color: var(--ink); }
+.btn.fill:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.mv-ph { color: var(--brand); }
+.sub-nav a:hover, .episode a:hover .play, .socials a:hover { background: var(--brand); }
+#contents.section.soft { background: var(--sage); }
+#contents .also, #contents .eyebrow { color: var(--ink); }
+.marquee-track span::after { background: var(--accent); }
