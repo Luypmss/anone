@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>anone — C案</title>
+<meta name="claude:search" content="エレクトロポップユニット anone（あのね）公式サイトのトップページC案。黒地に大きなロゴ、アスタリスクの記号、数字の並ぶ帯、カーソルでジャケットが浮かぶリリース一覧、写真の帯、記事風の一覧を持つ、エージェンシー風のシャープなアーティストサイト。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e0f0f; --bg2:#161818; --fg:#f2f2ee; --dim:#8b908f; --line:#2a2d2d; --red:#ff0000; --blue:#bbd5da;
+  --en:"Inter Tight",system-ui,sans-serif; --jp:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.75 var(--jp);letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+p{margin:0 0 1em}
+ul{list-style:none;margin:0;padding:0}
+.wrap{width:min(100% - 40px,1280px);margin-inline:auto}
+.en{font-family:var(--en)}
+.ast{display:inline-block;width:.8em;height:.8em;color:var(--red);vertical-align:-.05em}
+.label{display:inline-flex;align-items:center;gap:10px;font:500 14px/1 var(--en);letter-spacing:.02em;color:var(--dim);text-transform:lowercase}
+.label .ast{width:14px;height:14px}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ast" viewBox="0 0 24 24"><path fill="currentColor" d="M10.6 0h2.8v9.2l6.5-6.5 2 2-6.5 6.5H24v2.8h-8.6l6.5 6.5-2 2-6.5-6.5V24h-2.8v-8.6l-6.5 6.5-2-2 6.5-6.5H0v-2.8h9.2L2.7 4.7l2-2 6.5 6.5z"/></symbol></svg>
+
+<!-- ============ NAV ============ -->
+<style>
+.nav{position:sticky;top:0;z-index:50;background:rgba(14,15,15,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav .logo img{height:26px;width:auto}
+.nav ul{display:flex;gap:34px;align-items:center}
+.nav ul a{font:500 15px/1 var(--en);color:var(--dim);transition:color .2s}
+.nav ul a:hover{color:var(--fg)}
+.pill{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--en);padding:14px 22px;border-radius:99px;background:var(--fg);color:var(--bg);transition:background .25s,color .25s,gap .3s var(--ease)}
+.pill:hover{background:var(--red);color:#fff;gap:16px}
+.pill.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.pill.ghost:hover{border-color:var(--red);background:var(--red)}
+@media (max-width:800px){.nav ul li:not(.keep){display:none}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="anone"><img src="../assets/img/logo-horizontal-white.svg" alt="anone" width="136" height="26"></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#releases">Releases</a></li>
+      <li><a href="#watch">Watch</a></li>
+      <li><a href="#works">Works</a></li>
+      <li class="keep"><a class="pill" href="#contact">Let’s talk →</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<style>
+.hero{padding:80px 0 60px;border-bottom:1px solid var(--line)}
+.hero h1{margin:26px 0 0;display:flex;align-items:flex-end;gap:2vw}
+.hero h1 img{width:min(100%,980px);height:auto}
+.hero h1 .dot{width:clamp(18px,2.4vw,34px);aspect-ratio:1;border-radius:50%;background:var(--red);flex:none;margin-bottom:.6vw}
+.hero .row{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-top:56px}
+.hero .lead{font:500 clamp(20px,2.2vw,30px)/1.5 var(--jp);margin:0;max-width:20em}
+.hero .side{display:flex;flex-direction:column;align-items:flex-end;gap:28px}
+.social{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end}
+.social a{font:500 14px/1 var(--en);color:var(--dim);transition:color .2s}
+.social a:hover{color:var(--fg)}
+@media (max-width:800px){.hero{padding-top:48px}.hero .row{grid-template-columns:1fr}.hero .side{align-items:flex-start}.social{justify-content:flex-start}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <span class="label"><svg class="ast"><use href="#ast"/></svg>japanese electro pop unit</span>
+    <h1><img src="../assets/img/logo-wordmark-white.svg" alt="anone" width="980" height="183"><span class="dot" aria-hidden="true"></span></h1>
+    <div class="row">
+      <p class="lead">「あのね」と話しかけるみたいに、<br>ちいさな“たのしい”を音にするふたり組。</p>
+      <div class="side">
+        <a class="pill" href="https://linkco.re/qNrXSEq4?lang=ja" target="_blank" rel="noopener">最新シングルを聴く ↗</a>
+        <div class="social">
+          <a href="https://www.instagram.com/aaannnooonnneee/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://twitter.com/aaannnooonnneee/" target="_blank" rel="noopener">X</a>
+          <a href="https://www.youtube.com/@aaannnooonnneee" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://soundcloud.com/anone-5" target="_blank" rel="noopener">SoundCloud</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<style>
+.stats .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stat{padding:48px 0 48px 32px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font:600 clamp(56px,8vw,112px)/1 var(--en);letter-spacing:-.04em}
+.stat b sup{font-size:.35em;color:var(--red);vertical-align:top;margin-left:4px}
+.stat span{display:block;margin-top:10px;color:var(--dim);font-size:14px}
+@media (max-width:640px){.stats .wrap{grid-template-columns:1fr}.stat{border-left:0;border-top:1px solid var(--line);padding:28px 0}.stat:first-child{border-top:0}}
+</style>
+<section class="stats" style="border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="stat"><b class="en">2013<sup>since</sup></b><span>活動スタート</span></div>
+    <div class="stat"><b class="en">6<sup>releases</sup></b><span>アルバム・シングルほか</span></div>
+    <div class="stat"><b class="en">12<sup>episodes</sup></b><span>パペット番組「てぶくろちゃん」</span></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<style>
+.sec{padding:130px 0}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+h2.big{font:600 clamp(40px,5.4vw,76px)/1.02 var(--en);letter-spacing:-.03em;margin:18px 0 32px}
+.about p{color:#c9cdcc;max-width:32em}
+.link{display:inline-flex;gap:10px;align-items:center;font:600 16px/1 var(--en);border-bottom:1px solid var(--fg);padding-bottom:6px;margin-top:12px;transition:color .2s,border-color .2s,gap .3s var(--ease)}
+.link:hover{color:var(--red);border-color:var(--red);gap:16px}
+.about figure{margin:0;border-radius:6px;overflow:hidden}
+.about figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:52% 70%;filter:grayscale(.15) contrast(1.05);transition:transform 1s var(--ease)}
+.about figure:hover img{transform:scale(1.04)}
+@media (max-width:860px){.about .wrap{grid-template-columns:1fr;gap:40px}.sec{padding:90px 0}}
+</style>
+<section class="sec about" id="about">
+  <div class="wrap">
+    <div>
+      <span class="label"><svg class="ast"><use href="#ast"/></svg>about anone</span>
+      <h2 class="big en">Electro pop,<br>handmade.</h2>
+      <p>anone（あのね）は、日本で活動するエレクトロポップユニット。作曲・編曲・演奏をすべて自分たちで手がけ、全国流通でCDをリリースしています。</p>
+      <p>子ども向けのパペット番組「てぶくろちゃん」など、音楽のまわりにある“たのしい”も、いっしょにつくっています。</p>
+      <a class="link en" href="#releases">Listen to our songs →</a>
+    </div>
+    <figure><img src="../assets/img/artist-1200.jpg" alt="anone アーティスト写真" width="1200" height="800"></figure>
+  </div>
+</section>
+
+<!-- ============ RELEASES (hover list) ============ -->
+<style>
+.rel-list{border-top:1px solid var(--line)}
+.rel-list a{display:grid;grid-template-columns:90px 1fr auto 40px;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);transition:padding .4s var(--ease),color .2s}
+.rel-list .y{font:500 15px/1 var(--en);color:var(--dim)}
+.rel-list .t{font:600 clamp(24px,3.4vw,48px)/1.15 var(--en);letter-spacing:-.02em}
+.rel-list .t.jp{font-family:var(--jp);font-weight:700;letter-spacing:0}
+.rel-list .k{font:500 13px/1 var(--en);color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:8px 14px;text-transform:lowercase}
+.rel-list .ar{font:500 22px/1 var(--en);text-align:right;transition:transform .3s var(--ease)}
+.rel-list a:hover{padding-left:20px;color:var(--fg)}
+.rel-list a:hover .t{color:var(--red)}
+.rel-list a:hover .ar{transform:rotate(-45deg)}
+.rel-list .thumb{display:none}
+.float{position:fixed;left:0;top:0;width:240px;aspect-ratio:1;border-radius:6px;overflow:hidden;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-4deg);transition:opacity .25s,transform .35s var(--ease)}
+.float.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}
+.float img{width:100%;height:100%;object-fit:cover}
+@media (hover:none),(max-width:800px){
+  .float{display:none}
+  .rel-list a{grid-template-columns:72px 1fr auto;gap:16px}
+  .rel-list .thumb{display:block;grid-row:1/3;width:72px;aspect-ratio:1;border-radius:4px;object-fit:cover}
+  .rel-list .y{grid-column:2;grid-row:1}
+  .rel-list .t{grid-column:2/4;grid-row:2;font-size:22px}
+  .rel-list .k{grid-column:3;grid-row:1;justify-self:end}
+  .rel-list .ar{display:none}
+  .rel-list a{padding:20px 0}
+}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:48px}
+.sec-head h2.big{margin-bottom:0}
+</style>
+<section class="sec" id="releases" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="label"><svg class="ast"><use href="#ast"/></svg>latest releases</span><h2 class="big en">Releases</h2></div>
+      <a class="pill ghost" href="https://linkco.re/Pcxx2X6N?lang=ja" target="_blank" rel="noopener">All streaming ↗</a>
+    </div>
+    <ul class="rel-list" id="rels">
+      <li><a href="https://linkco.re/qNrXSEq4?lang=ja" target="_blank" rel="noopener" data-img="../assets/img/jackets/latin-tempura.jpg"><img class="thumb" src="../assets/img/jackets/latin-tempura.jpg" alt=""><span class="y">2025</span><span class="t jp">ラテン・テンプラ</span><span class="k">single</span><span class="ar">→</span></a></li>
+      <li><a href="https://linkco.re/Pcxx2X6N?lang=ja" target="_blank" rel="noopener" data-img="../assets/img/jackets/hyokkori-christmas.jpg"><img class="thumb" src="../assets/img/jackets/hyokkori-christmas.jpg" alt="" loading="lazy"><span class="y">2022</span><span class="t jp">ひょっこりクリスマス</span><span class="k">mini album</span><span class="ar">→</span></a></li>
+      <li><a href="https://linkco.re/1uQTZ9MD?lang=ja" target="_blank" rel="noopener" data-img="../assets/img/jackets/natsu-ni-maniawanai.jpg"><img class="thumb" src="../assets/img/jackets/natsu-ni-maniawanai.jpg" alt="" loading="lazy"><span class="y">2021</span><span class="t jp">夏に間に合わない</span><span class="k">album</span><span class="ar">→</span></a></li>
+      <li><a href="https://soundcloud.com/anone-5/onomatopee-paris-tokyo-single-club-vol3" target="_blank" rel="noopener" data-img="../assets/img/jackets/paris-tokyo-single-club-3.jpg"><img class="thumb" src="../assets/img/jackets/paris-tokyo-single-club-3.jpg" alt="" loading="lazy"><span class="y">2018</span><span class="t">Paris-Tokyo Single Club Vol.3</span><span class="k">split 7inch</span><span class="ar">→</span></a></li>
+      <li><a href="https://linkco.re/fHaGa4US?lang=ja" target="_blank" rel="noopener" data-img="../assets/img/jackets/food-beat.jpg"><img class="thumb" src="../assets/img/jackets/food-beat.jpg" alt="" loading="lazy"><span class="y">2017</span><span class="t">food beat</span><span class="k">mini album</span><span class="ar">→</span></a></li>
+      <li><a href="https://linkco.re/vN3Ua0G2?lang=ja" target="_blank" rel="noopener" data-img="../assets/img/jackets/prism-cider.jpg"><img class="thumb" src="../assets/img/jackets/prism-cider.jpg" alt="" loading="lazy"><span class="y">2016</span><span class="t jp">プリズムサイダー</span><span class="k">1st album</span><span class="ar">→</span></a></li>
+    </ul>
+  </div>
+  <div class="float" id="float" aria-hidden="true"><img alt="" id="floatImg"></div>
+</section>
+
+<!-- ============ PHOTO BAND ============ -->
+<style>
+.band{position:relative;height:min(78vh,720px);overflow:hidden}
+.band img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,15,0) 40%,rgba(14,15,15,.75))}
+.band p{position:absolute;left:0;right:0;bottom:48px;z-index:1;margin:0}
+.band p span{display:block;width:min(100% - 40px,1280px);margin:0 auto;font:600 clamp(30px,5vw,72px)/1.08 var(--en);letter-spacing:-.03em}
+.band p em{font-style:normal;color:var(--red)}
+</style>
+<section class="band">
+  <img src="../assets/img/artist.jpg" alt="" loading="lazy">
+  <p><span class="en">You bring the ears,<br>we bring the <em>pop.</em></span></p>
+</section>
+
+<!-- ============ WATCH ============ -->
+<style>
+.watch .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.tile{display:block;background:var(--bg2);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:border-color .3s}
+.tile:hover{border-color:var(--red)}
+.tile .media{aspect-ratio:16/10;display:grid;place-items:center;position:relative;overflow:hidden}
+.tile .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.tile .media.contain img{object-fit:contain;background:#fff}
+.tile:hover .media img{transform:scale(1.04)}
+.tile .play{width:84px;aspect-ratio:1;border-radius:50%;background:var(--red);display:grid;place-items:center;position:relative;z-index:1;transition:transform .3s var(--ease)}
+.tile:hover .play{transform:scale(1.1)}
+.tile .play svg{width:24px;margin-left:4px;color:#fff}
+.tile .mvname{position:absolute;left:24px;bottom:16px;font:600 64px/1 var(--en);letter-spacing:-.03em;color:var(--blue)}
+.tile .body{padding:26px 28px 30px;display:flex;justify-content:space-between;gap:16px;align-items:end}
+.tile h3{margin:6px 0 0;font:700 24px/1.3 var(--jp)}
+.tile .ar{font:500 22px/1 var(--en);transition:transform .3s var(--ease)}
+.tile:hover .ar{transform:rotate(-45deg)}
+@media (max-width:800px){.watch .wrap{grid-template-columns:1fr}}
+</style>
+<section class="sec watch" id="watch">
+  <div class="wrap" style="display:block">
+    <div class="sec-head"><div><span class="label"><svg class="ast"><use href="#ast"/></svg>on youtube</span><h2 class="big en">Watch</h2></div></div>
+  </div>
+  <div class="wrap">
+    <a class="tile" href="https://www.youtube.com/watch?v=G5RNB6gSoN4" target="_blank" rel="noopener">
+      <div class="media"><img src="https://i.ytimg.com/vi/G5RNB6gSoN4/maxresdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="mvname en">momo</span><span class="play"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span></div>
+      <div class="body"><div><span class="label">music video</span><h3>momo / anone</h3></div><span class="ar">→</span></div>
+    </a>
+    <a class="tile" href="https://www.youtube.com/playlist?list=PLpVV4au4ivHnfO1lIiRdTd_CeGHg6R_Dc" target="_blank" rel="noopener">
+      <div class="media contain"><img src="../assets/img/tebukuro.png" alt="" loading="lazy"></div>
+      <div class="body"><div><span class="label">for kids · 12 episodes</span><h3>アノネの国のてぶくろちゃん</h3></div><span class="ar">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- ============ WORKS (blog style) ============ -->
+<style>
+.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.post{display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:260px;padding:30px;border:1px solid var(--line);border-radius:8px;transition:background .3s,border-color .3s}
+.post:hover{background:var(--bg2);border-color:var(--red)}
+.post .tags{display:flex;gap:8px;flex-wrap:wrap}
+.post .tags span{font:500 13px/1 var(--en);padding:8px 14px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);text-transform:lowercase}
+.post .tags span.r{background:var(--red);border-color:var(--red);color:#fff}
+.post h3{font:700 clamp(22px,2.4vw,30px)/1.35 var(--jp);margin:0}
+.post .meta{display:flex;justify-content:space-between;color:var(--dim);font:500 14px/1 var(--en)}
+@media (max-width:800px){.posts{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="works" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="label"><svg class="ast"><use href="#ast"/></svg>works</span><h2 class="big en">Music for you</h2></div>
+      <a class="pill ghost" href="https://soundcloud.com/anone-5/sets/works" target="_blank" rel="noopener">All works ↗</a>
+    </div>
+    <p style="color:#c9cdcc;max-width:40em;margin-bottom:40px">WEB CM・TV CMの楽曲制作をはじめ、作詞や歌だけのお仕事もお受けしています。</p>
+    <div class="posts">
+      <a class="post" href="https://soundcloud.com/anone-5/web-cm-song-2018" target="_blank" rel="noopener">
+        <div class="tags"><span class="r">cm song</span><span>composition</span></div>
+        <h3>ロジカルノート CM song<br>「ロジカル始業式」</h3>
+        <div class="meta"><span>ナカバヤシ株式会社</span><span>2018</span></div>
+      </a>
+      <a class="post" href="https://linkco.re/7AqSprQV?lang=ja" target="_blank" rel="noopener">
+        <div class="tags"><span class="r">lyrics</span></div>
+        <h3>こたつであいす / SQUID</h3>
+        <div class="meta"><span>作詞：anone</span><span>2022</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT (marquee) ============ -->
+<style>
+.ct{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;display:block;transition:background .4s}
+.ct:hover{background:var(--red)}
+.ct .track{display:flex;width:max-content;animation:mq 26s linear infinite;padding:44px 0}
+.ct:hover .track{animation-duration:12s}
+.ct .item{display:flex;align-items:center;gap:36px;padding-right:36px;font:600 clamp(56px,9vw,140px)/1 var(--en);letter-spacing:-.04em;white-space:nowrap}
+.ct .item small{font:500 clamp(18px,1.6vw,24px)/1.2 var(--en);letter-spacing:0;color:var(--dim)}
+.ct:hover .item small{color:#fff}
+.ct .item .ast{width:.5em;height:.5em;color:var(--red)}
+.ct:hover .item .ast{color:#fff}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mailrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:28px 0;color:var(--dim);font:500 15px/1.4 var(--en)}
+.mailrow a{color:var(--fg)}
+.mailrow a:hover{color:var(--red)}
+</style>
+<section id="contact">
+  <a class="ct" id="ctlink" href="#contact" aria-label="メールで問い合わせる">
+    <div class="track" aria-hidden="true">
+      <div class="item">Let’s talk<small>楽曲制作・作詞・歌<br>出演・取材のご相談</small><svg class="ast"><use href="#ast"/></svg></div>
+      <div class="item">Contact us<svg class="ast"><use href="#ast"/></svg></div>
+      <div class="item">Let’s talk<small>楽曲制作・作詞・歌<br>出演・取材のご相談</small><svg class="ast"><use href="#ast"/></svg></div>
+      <div class="item">Contact us<svg class="ast"><use href="#ast"/></svg></div>
+    </div>
+  </a>
+  <div class="wrap mailrow"><span>お問い合わせはメールでどうぞ</span><a id="addr" href="#contact"></a></div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<style>
+.ft{padding:90px 0 40px;border-top:1px solid var(--line)}
+.ft .top{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:40px}
+.ft .top img{width:150px}
+.ft h4{font:500 13px/1 var(--en);color:var(--dim);text-transform:lowercase;margin:0 0 18px}
+.ft li{margin-bottom:8px}
+.ft li a{font:500 16px/1.4 var(--en);transition:color .2s}
+.ft li a:hover{color:var(--red)}
+.ft .bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:80px;padding-top:24px;border-top:1px solid var(--line);color:var(--dim);font:500 13px/1 var(--en)}
+@media (max-width:800px){.ft .top{grid-template-columns:1fr 1fr}.ft .top>div:first-child{grid-column:1/-1}}
+</style>
+<footer class="ft">
+  <div class="wrap">
+    <div class="top">
+      <div><img src="../assets/img/logo-stack-white.svg" alt="anone" width="150" height="138"></div>
+      <div><h4>menu</h4><ul><li><a href="#about">About</a></li><li><a href="#releases">Releases</a></li><li><a href="#watch">Watch</a></li><li><a href="#works">Works</a></li></ul></div>
+      <div><h4>follow</h4><ul><li><a href="https://www.instagram.com/aaannnooonnneee/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://twitter.com/aaannnooonnneee/" target="_blank" rel="noopener">X</a></li><li><a href="https://www.youtube.com/@aaannnooonnneee" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://soundcloud.com/anone-5" target="_blank" rel="noopener">SoundCloud</a></li></ul></div>
+      <div><h4>shop</h4><ul><li><a href="https://anone.buyshop.jp/" target="_blank" rel="noopener">anone shop ↗</a></li></ul></div>
+    </div>
+    <div class="bottom"><span>© 2026 anone</span><span>japanese electro pop unit</span></div>
+  </div>
+</footer>
+
+<script>
+{
+  const addr = "aaannnooonnneee" + "@" + "gmail.com";
+  const a = document.getElementById("addr");
+  a.textContent = addr; a.href = "mailto:" + addr;
+  document.getElementById("ctlink").href = "mailto:" + addr;
+
+  const fl = document.getElementById("float"), fi = document.getElementById("floatImg");
+  const fine = window.matchMedia("(hover:hover) and (min-width:801px)");
+  document.querySelectorAll("#rels a").forEach((el) => {
+    el.addEventListener("mouseenter", () => { if (!fine.matches) return; fi.src = el.dataset.img; fl.classList.add("on"); });
+    el.addEventListener("mouseleave", () => fl.classList.remove("on"));
+    el.addEventListener("mousemove", (e) => { fl.style.left = e.clientX + 140 + "px"; fl.style.top = e.clientY + "px"; });
+  });
+}
+</script>
+</body>
+</html>
