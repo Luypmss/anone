@@ -68,11 +68,15 @@ ul{list-style:none;margin:0;padding:0}
 <style>
 .hero{padding:40px 0 100px;position:relative}
 .hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}
-.hero h1{font:800 clamp(56px,8.6vw,128px)/.88 var(--en);letter-spacing:-.03em;margin:0}
-.hero h1 span{display:block}
-.hero h1 .r{color:var(--red)}
-.hero .yomi{margin:28px 0 0;font-weight:700;font-size:17px}
-.hero .yomi b{background:var(--blue);padding:2px 10px;border-radius:99px}
+.hero h1{margin:0}
+.hero h1 img{width:100%;max-width:520px;height:auto;transform:rotate(-3deg);transition:transform .5s var(--ease)}
+.hero h1:hover img{transform:rotate(2deg) scale(1.03)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.tags span{font:700 12px/1 var(--en);letter-spacing:.12em;padding:10px 16px;border-radius:99px;border:2px solid var(--ink);background:var(--white)}
+.tags span:nth-child(1){background:var(--ink);color:#fff}
+.tags span:nth-child(2){background:var(--blue);transform:rotate(-4deg)}
+.tags span:nth-child(3){background:var(--red);border-color:var(--red);color:#fff;transform:rotate(3deg)}
+.hero .yomi{margin:22px 0 0;font-weight:700;font-size:17px}
 .photo{position:relative}
 .photo .frame{border-radius:28px;overflow:hidden;transform:rotate(3deg);box-shadow:14px 14px 0 var(--blue);transition:transform .6s var(--ease)}
 .photo:hover .frame{transform:rotate(0)}
@@ -86,8 +90,9 @@ ul{list-style:none;margin:0;padding:0}
 <section class="hero">
   <div class="wrap">
     <div>
-      <h1 class="en"><span>Japanese</span><span class="r">Electro</span><span>Pop Unit</span></h1>
-      <p class="yomi"><b>anone</b> と書いて「あのね」と読みます。</p>
+      <h1><img src="../assets/img/logo-wordmark-ink.svg" alt="anone" width="520" height="97"></h1>
+      <div class="tags"><span>JAPANESE</span><span>ELECTRO POP</span><span>UNIT</span></div>
+      <p class="yomi">「あのね」と読みます。</p>
     </div>
     <div class="photo">
       <div class="frame"><img src="../assets/img/artist-1200.jpg" alt="anone アーティスト写真" width="1200" height="800"></div>
